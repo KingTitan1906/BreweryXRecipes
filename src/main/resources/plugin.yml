@@ -1,0 +1,14 @@
+name: BreweryXRecipes
+version: '1.0.0'
+main: me.wuntare.breweryXRecipes.Main
+api-version: '1.21'
+authors: [ Wuntare ]
+description: This is a plugin for custom guilds
+depend: [ BreweryX ]
+softdepend: [ BreweryX ]
+
+commands:
+  breweryrecipe:
+    description: Check fast recipes from BreweryX
+    permission: breweryxrecipes.use
+    aliases: [brewrecipe, brewrp]
