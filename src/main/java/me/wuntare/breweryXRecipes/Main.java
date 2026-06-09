@@ -17,7 +17,7 @@ public class Main extends JavaPlugin {
     public void onEnable() {
         if (getServer().getPluginManager().isPluginEnabled("BreweryX")) {
             String minVersion = "3.6.5";
-            String currentVersion = getServer().getPluginManager().getPlugin("BreweryX").getPluginMeta().getVersion();
+            String currentVersion = Objects.requireNonNull(getServer().getPluginManager().getPlugin("BreweryX")).getPluginMeta().getVersion();
 
             if (compareVersions(currentVersion, minVersion) < 0) {
                 getLogger().severe("§cYour BreweryX version (" + currentVersion + ") is too old!");
@@ -32,8 +32,8 @@ public class Main extends JavaPlugin {
             if (this.isBreweryEnabled()) {
                 instance = this;
                 saveDefaultConfig();
-                saveResourceIfNotExists("ru.yml");
-                saveResourceIfNotExists("en.yml");
+                saveResourceIfNotExists("languages/ru.yml");
+                saveResourceIfNotExists("languages/en.yml");
 
                 loadLanguage();
 
@@ -47,11 +47,11 @@ public class Main extends JavaPlugin {
 
     public void loadLanguage() {
         reloadConfig();
-        String lang = getConfig().getString("language", "ru");
+        String lang = getConfig().getString("language", "en");
         File langFile = new File(getDataFolder(), lang + ".yml");
 
         if (!langFile.exists()) {
-            langFile = new File(getDataFolder(), "ru.yml");
+            langFile = new File(getDataFolder(), "languages/en.yml");
         }
         langConfig = YamlConfiguration.loadConfiguration(langFile);
     }
@@ -63,17 +63,28 @@ public class Main extends JavaPlugin {
         }
     }
     private int compareVersions(String v1, String v2) {
-        String[] vals1 = v1.split("\\.");
-        String[] vals2 = v2.split("\\.");
+        String cleanV1 = v1.split("-")[0];
+        String cleanV2 = v2.split("-")[0];
+
+        String[] vals1 = cleanV1.split("\\.");
+        String[] vals2 = cleanV2.split("\\.");
+
         int i = 0;
         while (i < vals1.length && i < vals2.length && vals1[i].equals(vals2[i])) {
             i++;
         }
+
         if (i < vals1.length && i < vals2.length) {
-            int diff = Integer.getInteger(vals1[i]).compareTo(Integer.getInteger(vals2[i]));
-            return Integer.signum(diff);
+            try {
+                int num1 = Integer.parseInt(vals1[i]);
+                int num2 = Integer.parseInt(vals2[i]);
+                return Integer.compare(num1, num2);
+            } catch (NumberFormatException e) {
+                return vals1[i].compareTo(vals2[i]);
+            }
         }
-        return Integer.signum(vals1.length - vals2.length);
+
+        return Integer.compare(vals1.length, vals2.length);
     }
 
     public static Main getInstance() {
