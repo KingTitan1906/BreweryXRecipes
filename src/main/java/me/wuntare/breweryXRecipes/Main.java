@@ -48,7 +48,7 @@ public class Main extends JavaPlugin {
     public void loadLanguage() {
         reloadConfig();
         String lang = getConfig().getString("language", "en");
-        File langFile = new File(getDataFolder(), lang + ".yml");
+        File langFile = new File(getDataFolder(), "languages/" + lang + ".yml");
 
         if (!langFile.exists()) {
             langFile = new File(getDataFolder(), "languages/en.yml");

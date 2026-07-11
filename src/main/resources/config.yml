@@ -1,1 +1,23 @@
-language: en
+# ========================================================= #
+#                   BreweryXRecipes Config                  #
+# ========================================================= #
+
+# --- Language Settings ---
+# Available by default: en, ru
+#
+# You can create your own custom translation!
+# 1. Create a new file (or copy an existing one) and translate the messages.
+# 2. Place this file inside the 'languages' folder.
+# 3. Type the name of your file below WITHOUT the '.yml' extension.
+# Example: to use 'languages/de.yml', set language to "de".
+#
+# --- Настройки языка ---
+# По умолчанию доступны: en, ru
+#
+# Вы можете создать свой собственный файл с переводом!
+# 1. Создайте новый файл (или скопируйте существующий) и переведите сообщения.
+# 2. Поместите этот файл в папку 'languages'.
+# 3. Укажите название вашего файла ниже БЕЗ окончания '.yml'.
+# Пример: чтобы использовать 'languages/uk.yml', укажите "uk".
+
+language: "en"

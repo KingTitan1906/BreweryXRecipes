@@ -29,6 +29,20 @@ public class RecipeCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
+        if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+            if (!sender.hasPermission("breweryxrecipes.reload")) {
+                String noPermMsg = lang.getString("no_permission", "<red>You do not have permission to execute this command.</red>");
+                sender.sendMessage(mm.deserialize(noPermMsg));
+                return true;
+            }
+
+            Main.getInstance().loadLanguage();
+
+            String reloadedMsg = lang.getString("reloaded", "<green>BreweryXRecipes has been reloaded!</green>");
+            sender.sendMessage(mm.deserialize(reloadedMsg));
+            return true;
+        }
+
         String rawSearchName = String.join(" ", args);
         String searchName = org.bukkit.ChatColor.stripColor(rawSearchName).trim();
 
@@ -178,6 +192,11 @@ public class RecipeCommand implements CommandExecutor, TabCompleter {
         List<String> completions = new ArrayList<>();
         if (args.length == 1) {
             String currentArg = args[0].toLowerCase();
+
+            if (sender.hasPermission("breweryxrecipes.reload") && "reload".startsWith(currentArg)) {
+                completions.add("reload");
+            }
+
             for (BRecipe recipe : BRecipe.getAllRecipes()) {
                 if (recipe.getName() != null && recipe.getName().length > 0) {
                     for (String rName : recipe.getName()) {

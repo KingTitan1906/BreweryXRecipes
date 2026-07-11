@@ -9,6 +9,8 @@ barrel_type: "<yellow>🪵 Barrel type:</yellow> <gold>%type%</gold>"
 not_required: "Not required"
 not_found: "<red>Recipe for '%search%' not found!</red>"
 usage: "<red>Usage: /%label% <drink name></red>"
+no_permission: "<red>You do not have permission to execute this command.</red>"
+reloaded: "<green>BreweryXRecipes has been reloaded!</green>"
 
 barrels:
   "ANY": "Any barrel"
