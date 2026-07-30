@@ -86,7 +86,6 @@ public class RecipeCommand implements CommandExecutor, TabCompleter {
             String cleanPart = org.bukkit.ChatColor.stripColor(rawPart).trim();
             if (cleanPart.isEmpty()) continue;
 
-            // Очищаем от цветовых кодов и готовим ключ
             String uncoloredPart = cleanPart.replaceAll("(?i)&[0-9a-fk-or]", "");
             String langKey = "ingredients." + uncoloredPart.toUpperCase().replace(" ", "_");
 
@@ -190,32 +189,39 @@ public class RecipeCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
         List<String> completions = new ArrayList<>();
-        if (args.length == 1) {
-            String currentArg = args[0].toLowerCase();
 
-            if (sender.hasPermission("breweryxrecipes.reload") && "reload".startsWith(currentArg)) {
-                completions.add("reload");
-            }
+        String currentInput = String.join(" ", args).toLowerCase();
 
-            for (BRecipe recipe : BRecipe.getAllRecipes()) {
-                if (recipe.getName() != null && recipe.getName().length > 0) {
-                    for (String rName : recipe.getName()) {
-                        if (rName == null) continue;
+        if (args.length == 1 && sender.hasPermission("breweryxrecipes.reload") && "reload".startsWith(currentInput)) {
+            completions.add("reload");
+        }
 
-                        String cleanName = org.bukkit.ChatColor.stripColor(rName)
-                                .replaceAll("(?i)&[0-9a-fk-or]", "")
-                                .replaceAll("&#[A-Fa-f0-9]{6}", "")
-                                .trim();
+        for (BRecipe recipe : BRecipe.getAllRecipes()) {
+            if (recipe.getName() != null && recipe.getName().length > 0) {
+                for (String rName : recipe.getName()) {
+                    if (rName == null) continue;
 
-                        if (cleanName.isEmpty()) continue;
+                    String cleanName = cleanString(rName);
 
-                        if (cleanName.toLowerCase().startsWith(currentArg) && !completions.contains(cleanName)) {
-                            completions.add(cleanName);
-                        }
+                    if (cleanName.isEmpty()) continue;
+
+                    if (cleanName.toLowerCase().startsWith(currentInput) && !completions.contains(cleanName)) {
+                        completions.add(cleanName);
                     }
                 }
             }
         }
         return completions;
+    }
+
+    private String cleanString(String input) {
+        if (input == null) return "";
+        return input
+                .replaceAll("(?i)&[0-9a-fk-or]", "")
+                .replaceAll("(?i)§[0-9a-fk-or]", "")
+                .replaceAll("&#[A-Fa-f0-9]{6}", "")
+                .replaceAll("§x(§[A-Fa-f0-9]){6}", "")
+                .replaceAll("<[^>]*>", "")
+                .trim();
     }
 }

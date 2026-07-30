@@ -1,5 +1,5 @@
 name: BreweryXRecipes
-version: '1.0.2'
+version: '1.1.0'
 main: me.wuntare.breweryXRecipes.Main
 api-version: '1.21'
 authors: [ Wuntare ]
